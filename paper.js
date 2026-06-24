@@ -5,20 +5,26 @@ let cpuScore = 0;
 let humanChoice = "";
 let round = 0;
 
+let div = document.querySelector("#mydiv")
+let div2 = document.querySelector("#div2")
+let div3 = document.querySelector("#div3")
+
+div.textContent = ""
+div2.textContent = ""
+div3.textContent = ""
+
 playGame();
 
 function playGame(){
 
-    while(round !== 5){
-        playRound()
-        round++
-    }
+    if (humanScore == 5 || cpuScore == 5) {
 
     if(humanScore > cpuScore){
-        console.log("Player wins the game!");
+        div3.textContent = "Player wins the game!";
     } else {
-        console.log("Computer wins the game!")
+        div3.textContent = "Computer wins the game!"
     }
+}
 
 
 
@@ -29,10 +35,10 @@ function playGame(){
 ///////////////////////////////////////////////////////////////////////////
 
 function playRound(){
-   humanChoice = prompt("Enter rock,paper or scissors:")
+   
    getComputerChoice();
    scoring(humanChoice, cpuChoice);
-
+   playGame() 
 }
 
 //////////////////////////////////////////////////////////////////
@@ -55,25 +61,25 @@ function getComputerChoice() {
 function scoring(human, cpu) {
 
 if(human === cpu) {
-    console.log("It's a draw!")
+    div.textContent = "It's a draw!"
 } else {
 
     if(human==="rock" && cpu==="scissors"){
-        console.log("Player wins!");
+        div.textContent = "Player wins!";
         humanScore++;
-        console.log(`The player's score is ${humanScore}`);
+        div2.textContent =`The player's score is ${humanScore}`;
     } else if(human==="paper" && cpu=== "rock"){
-        console.log("Player wins!");
+         div.textContent = "Player wins!";
         humanScore++;
-        console.log(`The player's score is ${humanScore}`);
+        div2.textContent = `The player's score is ${humanScore}`;
     } else if(human==="scissors" && cpu==="paper"){
-        console.log("Player wins!");
+         div.textContent = "Player wins!";
         humanScore++;
-        console.log(`The player's score is ${humanScore}`);
+        div2.textContent =`The player's score is ${humanScore}`;
     } else{
-    console.log("Computer wins!");
+     div.textContent = "Computer wins!";
     cpuScore++;
-    console.log(`The computer's score is ${cpuScore}`);
+    div2.textContent = `The computer's score is ${cpuScore}`;
     }
 
 }
